@@ -50,13 +50,18 @@ Pada perilisan **D.C.4 Plus Harmony (18+)**, terdapat banyak penambahan rute bar
 * **`Clean Selected ID` & `Clean All IDs`**: Membersihkan sisa fragmen Jepang dan rantai garis miring (`/`) dari teks terjemahan.
 * **`Next Missing` / `Prev Missing`**: Melompat langsung ke baris skenario yang belum diterjemahkan berikutnya.
 
-### 💾 3. Mode Penyimpanan Fleksibel
+### 🎨 3. Dual Theme (High-Contrast Dark & Light Mode)
+* **Mode Gelap (*Dark Theme*)**: Dilengkapi paleta warna *deep slate* modern dengan teks kontras tinggi yang jernih (*crystal-clear readability*) sehingga mata tidak cepat lelah saat sesi lokalisasi panjang.
+* **Mode Terang (*Light Theme*)**: Tampilan bersih dan tajam untuk penggunaan di ruangan terang.
+* **Warna Status Kontras Tinggi**: Baris `Translated` (hijau mint terang), `Missing` (merah coral terang), dan `Needs Review` (kuning emas terang) tetap terbaca dengan kontras sempurna di kedua tema.
+
+### 💾 4. Mode Penyimpanan Fleksibel
 Pilih format judul yang diinginkan melalui menu **Save Mode**:
 * **`jp_id`**: `@s◆Judul Jepang / Judul Indonesia◆` *(Bilingual Format)*
 * **`id_only`**: `@s◆Judul Indonesia◆` *(Indonesian-only Format)*
 * **`jp_only`**: `@s◆Judul Jepang◆` *(Japanese-only Format)*
 
-### 🛡️ 4. Sistem Backup Otomatis & Log
+### 🛡️ 5. Sistem Backup Otomatis & Log
 * Setiap kali tombol **`Save To 18+ JSON`** diklik, aplikasi secara otomatis membuat salinan cadangan lengkap ke folder `backups/<timestamp>/`.
 * Riwayat penyimpanan tersimpan rapi dan dapat ditinjau langsung lewat tombol **`View Log`**.
 * Tombol **`Export Missing Report`** untuk mengekspor daftar skenario yang belum diterjemahkan ke dalam file `missing_scenario_titles.txt`.

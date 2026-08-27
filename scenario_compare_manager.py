@@ -148,8 +148,112 @@ class ScenarioCompareManager(tk.Tk):
         self.file_to_rows: dict[str, list[int]] = {}
 
         self._build_ui()
+        self.apply_theme("Dark")
         self._set_default_paths()
         self.load_data()
+
+    def apply_theme(self, theme_name: str) -> None:
+        theme = (theme_name or "Dark").lower()
+        style = ttk.Style(self)
+
+        if theme == "dark":
+            bg_dark = "#1e1e2e"
+            bg_input = "#181825"
+            bg_btn = "#313244"
+            fg_dark = "#f8f8f2"       # Bright crisp white
+            border_col = "#45475a"
+            accent_col = "#89b4fa"
+
+            self.configure(bg=bg_dark)
+            try:
+                style.theme_use("clam")
+            except Exception:
+                pass
+
+            style.configure(".", background=bg_dark, foreground=fg_dark)
+            style.configure("TFrame", background=bg_dark)
+            style.configure("TLabelframe", background=bg_dark, foreground=fg_dark, bordercolor=border_col)
+            style.configure("TLabelframe.Label", background=bg_dark, foreground=accent_col, font=("", 9, "bold"))
+            style.configure("TLabel", background=bg_dark, foreground=fg_dark)
+            style.configure("TCheckbutton", background=bg_dark, foreground=fg_dark)
+            style.map("TCheckbutton", background=[("active", bg_dark)], foreground=[("active", fg_dark)])
+
+            style.configure("TButton", background=bg_btn, foreground=fg_dark, bordercolor=border_col, padding=3)
+            style.map("TButton", background=[("active", "#45475a"), ("pressed", "#585b70")], foreground=[("active", "#ffffff")])
+
+            style.configure("TEntry", fieldbackground=bg_input, foreground=fg_dark, insertcolor=fg_dark, bordercolor=border_col)
+            style.map("TEntry", fieldbackground=[("focus", "#1e1e2e")], foreground=[("focus", "#ffffff")])
+
+            style.configure("TCombobox", fieldbackground=bg_input, foreground=fg_dark, selectbackground="#45475a", selectforeground="#ffffff")
+            style.map("TCombobox", fieldbackground=[("readonly", bg_input)], foreground=[("readonly", fg_dark)])
+
+            style.configure("Treeview", background=bg_input, fieldbackground=bg_input, foreground=fg_dark, bordercolor=border_col, rowheight=24)
+            style.configure("Treeview.Heading", background=bg_btn, foreground=fg_dark, bordercolor=border_col, font=("", 9, "bold"))
+            style.map("Treeview", background=[("selected", "#45475a")], foreground=[("selected", "#ffffff")])
+
+            # Text boxes (with disabled state contrast fix)
+            for tb in (self.jp_text, self.ref_text, self.id_text):
+                try:
+                    tb.configure(
+                        bg=bg_input,
+                        fg=fg_dark,
+                        insertbackground=fg_dark,
+                        selectbackground="#45475a",
+                        selectforeground="#ffffff",
+                        disabledbackground=bg_input,
+                        disabledforeground="#e0e0e0"
+                    )
+                except Exception:
+                    tb.configure(bg=bg_input, fg=fg_dark, insertbackground=fg_dark)
+
+            # High-contrast Treeview Status Tags for Dark Mode
+            self.tree.tag_configure("translated", background="#1b3b22", foreground="#69f0ae") # Bright luminous mint green
+            self.tree.tag_configure("missing", background="#451a22", foreground="#ff8a80")    # Bright luminous coral red
+            self.tree.tag_configure("review", background="#3b3012", foreground="#ffd54f")     # Bright luminous gold
+
+        else:
+            bg_light = "#f5f5f7"
+            fg_light = "#1c1c1e"
+            bg_input = "#ffffff"
+            bg_btn = "#e5e5ea"
+
+            self.configure(bg=bg_light)
+            try:
+                style.theme_use("vista" if "vista" in style.theme_names() else "default")
+            except Exception:
+                pass
+
+            style.configure(".", background=bg_light, foreground=fg_light)
+            style.configure("TFrame", background=bg_light)
+            style.configure("TLabelframe", background=bg_light, foreground=fg_light)
+            style.configure("TLabelframe.Label", background=bg_light, foreground="#0066cc", font=("", 9, "bold"))
+            style.configure("TLabel", background=bg_light, foreground=fg_light)
+            style.configure("TCheckbutton", background=bg_light, foreground=fg_light)
+
+            style.configure("TButton", background=bg_btn, foreground=fg_light, padding=3)
+            style.configure("TEntry", fieldbackground=bg_input, foreground=fg_light, insertcolor=fg_light)
+            style.configure("TCombobox", fieldbackground=bg_input, foreground=fg_light)
+
+            style.configure("Treeview", background=bg_input, fieldbackground=bg_input, foreground=fg_light, rowheight=22)
+            style.configure("Treeview.Heading", font=("", 9, "bold"))
+
+            for tb in (self.jp_text, self.ref_text, self.id_text):
+                try:
+                    tb.configure(
+                        bg=bg_input,
+                        fg=fg_light,
+                        insertbackground=fg_light,
+                        selectbackground="#0078d4",
+                        selectforeground="#ffffff",
+                        disabledbackground="#f0f0f0",
+                        disabledforeground="#444444"
+                    )
+                except Exception:
+                    tb.configure(bg=bg_input, fg=fg_light, insertbackground=fg_light)
+
+            self.tree.tag_configure("translated", background="#eaffea", foreground="#005500")
+            self.tree.tag_configure("missing", background="#ffe9e9", foreground="#880000")
+            self.tree.tag_configure("review", background="#fff9de", foreground="#775500")
 
     def _build_ui(self) -> None:
         top = ttk.Frame(self, padding=8)
@@ -178,6 +282,18 @@ class ScenarioCompareManager(tk.Tk):
 
         options = ttk.Frame(self, padding=(8, 4))
         options.pack(fill=tk.X)
+
+        ttk.Label(options, text="Theme:").pack(side=tk.LEFT)
+        self.theme_var = tk.StringVar(value="Dark")
+        theme_combo = ttk.Combobox(
+            options,
+            textvariable=self.theme_var,
+            values=["Dark", "Light"],
+            width=7,
+            state="readonly",
+        )
+        theme_combo.pack(side=tk.LEFT, padx=(4, 12))
+        theme_combo.bind("<<ComboboxSelected>>", lambda _e: self.apply_theme(self.theme_var.get()))
 
         ttk.Label(options, text="Save Mode:").pack(side=tk.LEFT)
         self.mode_var = tk.StringVar(value="jp_id")
