@@ -16,9 +16,13 @@
 
 ---
 
-## 📸 Antarmuka Aplikasi (Preview)
+## 📸 Antarmuka Aplikasi (Screenshots)
 
-![Scenario Compare and Manager Preview](assets/preview.png)
+### 🌙 Dark Theme (Mode Gelap)
+![Dark Theme Preview](assets/dark_mode.png)
+
+### ☀️ Light Theme (Mode Terang)
+![Light Theme Preview](assets/light_mode.png)
 
 ---
 
