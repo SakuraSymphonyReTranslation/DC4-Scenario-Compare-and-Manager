@@ -1,0 +1,1 @@
+tekan py scenario_compare_manager.py di cmd
