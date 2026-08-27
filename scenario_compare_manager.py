@@ -206,10 +206,10 @@ class ScenarioCompareManager(tk.Tk):
                 except Exception:
                     tb.configure(bg=bg_input, fg=fg_dark, insertbackground=fg_dark)
 
-            # High-contrast Treeview Status Tags for Dark Mode
-            self.tree.tag_configure("translated", background="#1b3b22", foreground="#69f0ae") # Bright luminous mint green
-            self.tree.tag_configure("missing", background="#451a22", foreground="#ff8a80")    # Bright luminous coral red
-            self.tree.tag_configure("review", background="#3b3012", foreground="#ffd54f")     # Bright luminous gold
+            # Neutral high-contrast text for all rows (no green background on translated)
+            self.tree.tag_configure("translated", background="#181825", foreground="#f8f8f2")
+            self.tree.tag_configure("missing", background="#381c24", foreground="#f8f8f2")
+            self.tree.tag_configure("review", background="#362d16", foreground="#f8f8f2")
 
         else:
             bg_light = "#f5f5f7"
@@ -251,9 +251,9 @@ class ScenarioCompareManager(tk.Tk):
                 except Exception:
                     tb.configure(bg=bg_input, fg=fg_light, insertbackground=fg_light)
 
-            self.tree.tag_configure("translated", background="#eaffea", foreground="#005500")
-            self.tree.tag_configure("missing", background="#ffe9e9", foreground="#880000")
-            self.tree.tag_configure("review", background="#fff9de", foreground="#775500")
+            self.tree.tag_configure("translated", background="#ffffff", foreground="#1c1c1e")
+            self.tree.tag_configure("missing", background="#ffe9e9", foreground="#1c1c1e")
+            self.tree.tag_configure("review", background="#fff9de", foreground="#1c1c1e")
 
     def _build_ui(self) -> None:
         top = ttk.Frame(self, padding=8)
