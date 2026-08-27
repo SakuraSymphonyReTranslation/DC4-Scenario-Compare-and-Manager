@@ -10,7 +10,7 @@
 
   <br>
 
-  **Aplikasi desktop GUI untuk membandingkan, menyelaraskan, dan mengelola judul skenario (`@s◆...◆`) antara *D.C.4 ~Da Capo 4~ (All-Age)* dan *D.C.4 Plus Harmony (18+)* dengan sistem pencocokan referensi otomatis dan manajemen backup yang aman.**
+  **Aplikasi desktop GUI untuk membandingkan, menyelaraskan, dan mengelola judul skenario (`@s◆...◆`) antara *D.C.4 Da Capo 4 (All-Age)* dan *D.C.4 Plus Harmony (18+)* dengan sistem pencocokan referensi otomatis dan manajemen backup yang aman.**
 
 </div>
 
@@ -76,9 +76,9 @@ Pilih format judul yang diinginkan melalui menu **Save Mode**:
 
 | Input Folder | Keterangan | Contoh Lokasi |
 | :--- | :--- | :--- |
-| **18+ Target JSON** | Folder tujuan file JSON Plus Harmony (18+) yang akan diperbarui | `...\indo json8+ json` |
-| **JP Base JSON (18+)** | Folder file JSON raw bahasa Jepang versi 18+ | `...\DC4Patch a\dc4_sce\json_output` |
-| **ID Reference JSON (all-age)** | Folder file JSON terjemahan Indonesia versi All-Age (sebagai acuan) | `...\DC4Patch a\dc4_sce\json_patched` |
+| **18+ Target JSON** | Folder tujuan file JSON Plus Harmony (18+) yang akan diperbarui | `...D.C.4 Da Capo 4 Plus Harmony\Advdata\indo json\18+ json` |
+| **JP Base JSON (18+)** | Folder file JSON raw bahasa Jepang versi 18+ | `...D.C.4 Da Capo 4 Plus Harmony\Advdata\json_raw` |
+| **ID Reference JSON (all-age)** | Folder file JSON terjemahan Indonesia versi All-Age (sebagai acuan) | `...Da Capo 4\Advdata\indo json` |
 
 ---
 
