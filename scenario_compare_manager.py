@@ -206,6 +206,21 @@ class ScenarioCompareManager(tk.Tk):
                 except Exception:
                     tb.configure(bg=bg_input, fg=fg_dark, insertbackground=fg_dark)
 
+            # Wide, easy-to-drag Scrollbar for Dark Mode
+            style.configure(
+                "Vertical.TScrollbar",
+                width=20,
+                arrowsize=16,
+                troughcolor=bg_input,
+                background="#45475a",
+                bordercolor=bg_dark,
+                relief="flat"
+            )
+            style.map(
+                "Vertical.TScrollbar",
+                background=[("active", "#585b70"), ("pressed", "#89b4fa")]
+            )
+
             # Neutral high-contrast text for all rows (no green background on translated)
             self.tree.tag_configure("translated", background="#181825", foreground="#f8f8f2")
             self.tree.tag_configure("missing", background="#381c24", foreground="#f8f8f2")
@@ -236,6 +251,7 @@ class ScenarioCompareManager(tk.Tk):
 
             style.configure("Treeview", background=bg_input, fieldbackground=bg_input, foreground=fg_light, rowheight=22)
             style.configure("Treeview.Heading", font=("", 9, "bold"))
+            style.configure("Vertical.TScrollbar", width=20, arrowsize=16)
 
             for tb in (self.jp_text, self.ref_text, self.id_text):
                 try:
@@ -360,11 +376,11 @@ class ScenarioCompareManager(tk.Tk):
 
         yscroll = ttk.Scrollbar(left, orient="vertical", command=self.tree.yview)
         self.tree.configure(yscrollcommand=yscroll.set)
-        self.tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         yscroll.pack(side=tk.RIGHT, fill=tk.Y)
-
+        self.tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         self.tree.bind("<<TreeviewSelect>>", self.on_select)
         self.tree.bind("<Double-1>", lambda _e: self.apply_current_edit())
+        self.tree.bind("<MouseWheel>", lambda e: self.tree.yview_scroll(int(-1 * (e.delta / 120)), "units") if e.delta else None)
 
         right = ttk.Frame(split, padding=8)
         split.add(right, weight=2)
